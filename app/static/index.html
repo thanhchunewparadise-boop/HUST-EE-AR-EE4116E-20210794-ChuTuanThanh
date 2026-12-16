@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1b30">
+  <title>Recloser Lab · EE4116E</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5682c' rx='7'/%3E%3Cpath d='M4 21h7l11-11M21 21h7' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to lesson</a>
+  <header>
+    <div class="container head">
+      <a href="#hardware" class="brand" aria-label="Recloser Lab home">
+        <svg class="brand-symbol" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#ff7135"/>
+          <g fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round">
+            <path d="M5 22h5m3.5-2L24 10m2 12h5"/><circle cx="12" cy="22" r="2.2"/><circle cx="24" cy="22" r="2.2"/>
+          </g>
+        </svg>Recloser Lab
+      </a>
+      <div class="course">EE4116E <span>/</span> Power System Automation</div>
+      <div class="grow"></div>
+      <div id="status" class="status"><i></i><span>Connecting</span></div>
+      <button class="ref" id="references"><i data-icon="library"></i>References</button>
+      <button id="about" class="avatar" title="Project information" aria-label="Project information for Chu Tuan Thanh">CT</button>
+    </div>
+  </header>
+  <nav class="mainnav" aria-label="Application tabs"><div class="container" id="tabs" role="tablist" aria-label="Project modules"></div></nav>
+  <main class="container" id="content" tabindex="-1">
+    <div id="problem" role="alert" hidden></div>
+    <section id="theory" role="tabpanel" aria-labelledby="tab0">
+      <div class="headline">
+        <h1>Theory &amp; protection coordination</h1>
+        <button class="button quizbutton" id="quiz"><i data-icon="quiz"></i>Knowledge check</button>
+      </div>
+      <nav class="lessons" id="lessons" aria-label="Theory chapters"></nav>
+
+      <article id="hardware" class="lesson">
+        <div class="panel hardware">
+          <div class="stage grid-bg" id="stage">
+            <div class="stage-head">
+              <div class="view-options" role="group" aria-label="Equipment views">
+                <button id="assembly" aria-pressed="true"><i data-icon="cube"></i>Assembly</button>
+                <button id="section" aria-pressed="false"><i data-icon="layers"></i>Cutaway</button>
+              </div>
+              <button aria-label="Expand equipment view" title="Expand equipment view" id="expand" class="glass"><i data-icon="expand"></i></button>
+            </div>
+            <div id="external">
+              <div class="art">
+                <img id="machine" src="static/images/assembly.webp" width="1600" height="1100" alt="Illustrative three-pole recloser with ribbed insulators, line terminals and a metal mechanism enclosure">
+                <svg id="leaders" viewBox="0 0 760 522.5" aria-hidden="true"></svg>
+                <div id="pins"></div>
+              </div>
+              <div class="stage-foot">
+                <button id="flip"><i data-icon="rotate"></i><span>Rear view</span></button>
+                <span class="technical">FIG 1.1 &nbsp; / &nbsp; 27 kV CLASS</span>
+              </div>
+            </div>
+            <div id="internal" hidden>
+              <div id="bottle"></div>
+              <div class="stage-foot cut-controls" role="group" aria-label="Contact position">
+                <button>Closed</button><button>Arcing</button><button>Current zero</button><button>Open</button>
+              </div>
+            </div>
+            <div id="expandedCaption"></div>
+          </div>
+          <div class="inspector">
+            <div class="eyebrow"><b></b><span id="overline">Equipment anatomy</span></div>
+            <h2 id="componentHeading">Three-phase recloser</h2>
+            <p id="componentNote">An automatic recloser opens a feeder when it detects a fault. It can then close again to restore supply if the fault has cleared.</p>
+            <div id="parts"></div>
+          </div>
+        </div>
+        <section class="panel bodypanel">
+          <div class="panel-heading"><h2>From detection to interruption</h2><button class="textbutton" id="viewCut">See inside a pole <i data-icon="arrow"></i></button></div>
+          <div class="process" id="process"></div>
+          <p class="note"><strong>Position feedback.</strong> Auxiliary contacts report the actual open or closed state to the controller. A trip command alone does not confirm that current stopped flowing.</p>
+        </section>
+        <div class="reading">
+          <h2>Switchgear and controller</h2>
+          <p>The switchgear carries the primary current. Each phase has two terminals and a vacuum interrupter. A separate control cabinet houses the protection electronics, an operator interface and backup power. A multicore cable carries measurements, commands and status between them.</p>
+          <p>This lesson uses Schneider Electric’s PMSet U-Series and PowerLogic ADVC as references. WSOS5 groups the settings by protection function and trip. The illustration shows typical component locations. The 27 kV label is an equipment voltage class, while the assignment models a 24 kV feeder.</p>
+          <button class="sourceLink" data-ref="equipment">Equipment and interruption references <i data-icon="more"></i></button>
+        </div>
+      </article>
+
+      <article id="cycle" class="lesson" hidden>
+        <div class="panel bodypanel">
+          <div class="panel-heading">
+            <h2>Reclosing sequence</h2>
+            <div class="controls">
+              <label>Fault <select id="fault"><option value="temporary">Temporary</option><option value="permanent">Permanent</option><option value="returning">Returns after 10 s</option></select></label>
+              <label>Shots to lockout <select id="shots"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+            </div>
+          </div>
+          <p>In automatic reclosing (AR), a shot is a protection trip. Four shots allow at most three automatic closes. Try a permanent fault, then change the trip limit to one.</p>
+          <div class="trace grid-bg">
+            <div class="trace-status"><span class="technical" id="traceShot"></span><span id="contact"></span></div>
+            <div class="timeline" tabindex="0" aria-label="Contact state chart with equally spaced events"><div id="tracePlot"></div></div>
+            <div class="trace-detail" aria-live="polite"><b id="eventLabel"></b><span id="eventText"></span></div>
+          </div>
+          <div class="transport">
+            <button id="play" class="button primary"><i data-icon="play"></i>Play sequence</button>
+            <button id="back" class="button" title="Previous event" aria-label="Previous event"><i data-icon="left"></i></button>
+            <button id="forward" class="button" title="Next event" aria-label="Next event"><i data-icon="right"></i></button>
+            <button id="restart" class="button" title="Restart sequence" aria-label="Restart sequence"><i data-icon="reset"></i></button>
+            <small>One step per event. Labels show elapsed seconds.</small>
+          </div>
+          <details class="fold"><summary>View all event times</summary><div class="table-wrap" id="traceTable"></div></details>
+        </div>
+        <div class="reading">
+          <h2>Which timer is running?</h2>
+          <div class="cols">
+            <section><h3>Dead time · contacts open</h3><p>After an eligible trip, the controller waits before reclosing. The open interval allows a temporary arc path on the line to deionize. This example uses 0.5, 5 and 15 seconds in succession.</p></section>
+            <section><h3>Reclaim time · contacts closed</h3><p>After a successful close, 30 healthy seconds reset the shot counter. This is the ADVC sequence reset time. A new pickup before expiry cancels the timer and the next trip continues the same sequence.</p></section>
+          </div>
+          <h3>Fast and slow operations</h3>
+          <p>For the illustrative 800 A through-fault, shots 1 and 2 clear in 0.080 s each. Shots 3 and 4 clear in 0.715 s each, allowing a downstream fuse more time. The example assumes a main-line fault with no fuse in its path. A permanent fault remains present on every reclose.</p>
+          <div class="formula">T<sub>lockout</sub> = Σⱼ₌₁⁴ t<sub>clear, j</sub> + Σⱼ₌₁³ t<sub>dead, j</sub> = 2(0.080) + 2(0.715) + 0.5 + 5 + 15 = 22.090 s</div>
+          <p>There is no fourth dead time. The final trip leaves the device open until an authorized manual action. In this model, close travel is included in the open interval.</p>
+          <button class="sourceLink" data-ref="cycle">Sequence and trip references <i data-icon="more"></i></button>
+        </div>
+      </article>
+
+      <article id="logic" class="lesson" hidden>
+        <div class="panel bodypanel">
+          <h2>Can the recloser close again?</h2>
+          <p>Start just after the contacts open. Change the opening cause or a blocking condition and follow the decision path.</p>
+          <div class="decision">
+            <div class="choices">
+              <label for="origin">Opening cause</label>
+              <select id="origin">
+                <option value="phase">51P · Phase overcurrent</option><option value="earth">51N · Earth fault</option>
+                <option value="sef_lock">SEF · Trip to lockout</option><option value="sef_ar">SEF · Initiate AR</option>
+                <option value="manual">Manual open</option><option value="scada">SCADA open</option>
+              </select>
+              <div id="flags">
+                <label><input type="checkbox">Automatic reclosing disabled</label>
+                <label><input type="checkbox">Hot Line Tag applied</label>
+                <label><input type="checkbox">High current lockout qualified</label>
+                <label><input type="checkbox">Last allowed shot reached</label>
+                <label><input type="checkbox">Hardware close interlock active</label>
+              </div>
+              <button class="textbutton" id="clearFlags"><i data-icon="reset"></i>Reset example</button>
+            </div>
+            <div class="decision-display grid-bg"><ol id="route"></ol><div id="verdict" aria-live="polite"></div></div>
+          </div>
+        </div>
+        <div class="reading">
+          <h2>Trip, block and lockout</h2>
+          <p><strong>Initiate AR</strong> starts the automatic sequence after a qualifying protection trip. <strong>Trip to lockout</strong> ends the sequence with the recloser open. A <strong>block</strong> withholds permission while a condition is active. Removal of a block alone does not command a close in this example.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Function</th><th>What it detects</th><th>Reclosing decision</th></tr></thead>
+            <tbody>
+              <tr><td>50P / 51P</td><td>Instantaneous / timed phase overcurrent</td><td>The selected phase trip rule applies.</td></tr>
+              <tr><td>50N / 51N</td><td>Instantaneous / timed residual current</td><td>The earth-fault rule can differ from the phase rule.</td></tr>
+              <tr><td>SEF</td><td>Sensitive earth fault at low residual current</td><td>Compare both mappings in the opening-cause menu.</td></tr>
+              <tr><td>Manual / SCADA</td><td>Local or supervisory open command</td><td>Operator intent keeps the feeder open.</td></tr>
+            </tbody></table></div>
+          <h3>High current lockout (HCL)</h3>
+          <div class="formula">HCL = enabled ∧ (I<sub>trip</sub> &gt; I<sub>HCL</sub>) ∧ (n<sub>trip</sub> ≥ n<sub>active</sub>)</div>
+          <p>For example, 1,600 A exceeds a 1,500 A threshold. With active trip 2, this qualifies on shot 2 but not on shot 1. HCL changes the outcome of a protection trip. It does not initiate an overcurrent trip by itself. The checkbox represents the applicable phase or neutral condition after these checks.</p>
+          <h3>Hot Line Tag and equipment interlocks</h3>
+          <p>ADVC Work Tag, also called Hot Line Tag, prevents automatic, local and remote closing while allowing protective tripping. The diagram reports the first applicable decision in this teaching model. Other active blocks still apply.</p>
+          <p>A missing close permissive may represent low SF₆ pressure on gas-insulated equipment or an uncharged spring on a stored-energy mechanism. These are generic examples requested by the assignment. The reference U-Series uses solid insulation and magnetic actuation.</p>
+          <button class="sourceLink" data-ref="logic">Blocking and lockout references <i data-icon="more"></i></button>
+        </div>
+      </article>
+      <article id="grading" class="lesson" hidden>
+        <div class="panel bodypanel">
+          <div class="panel-heading"><h2>Fuse, recloser and feeder relay</h2>
+            <div class="seg" id="policy"><button aria-pressed="true">Fuse-saving</button><button aria-pressed="false">Fuse-blowing</button></div>
+          </div>
+          <p id="philosophy"></p>
+          <div class="grade">
+            <div class="plot-area">
+              <div id="graph"></div>
+              <div id="legend"></div>
+            </div>
+            <div class="grade-controls">
+              <label for="amps">Source contribution <output for="amps" id="iout"></output></label>
+              <input id="amps" type="range" min="160" max="3200" step="20" value="800">
+              <div class="extremes"><span>160 A</span><span>3,200 A</span></div>
+              <label class="dg"><input id="dg" type="checkbox">Add 600 A from local generation</label>
+              <div id="gradeRead" aria-live="polite"></div>
+              <button class="textbutton" id="resetPlot"><i data-icon="reset"></i>Reset example</button>
+            </div>
+          </div>
+          <div id="pathDiagram"></div>
+          <div class="note"><b>Teaching curves.</b> This is a single-current check with a synthetic fuse. Move the slider to see how the timing margins change. A feeder study must check the full fault range using verified device data.</div>
+          <details class="fold"><summary>Operating times and example equations</summary>
+            <div id="readTimes" class="table-wrap"></div>
+            <div class="formula">M = I / I<sub>pickup</sub> &nbsp; &nbsp; t<sub>op</sub> = TMS × k / (M<sup>α</sup> − 1) &nbsp; for M &gt; 1</div>
+            <p>An inverse-time element does not operate for M ≤ 1 in this example. IEC standard inverse uses (k, α) = (0.14, 0.02), very inverse (13.5, 1) and extremely inverse (80, 2). Definite time is a fixed delay above pickup.</p>
+            <p>The slow AR and feeder relay use very inverse curves with (pickup, TMS) of (100 A, 0.35) and (125 A, 0.56). Slow AR interruption adds 0.040 s after the trip command. The fast element clears in 0.045 + 0.035 = 0.080 s across the plotted range.</p>
+            <div class="formula">t<sub>MM</sub> = 0.25 (800 / I<sub>FCO</sub>)<sup>1.7</sup> &nbsp; &nbsp; t<sub>TC</sub> = 1.45 t<sub>MM</sub> + 0.010</div>
+            <p>Use primary amperes and seconds. These two invented fuse equations let you explore curve intersections. They do not represent any K or T link.</p>
+          </details>
+        </div>
+        <div class="reading">
+          <h2>How selectivity is checked</h2>
+          <p>Consider a fault on a fused transformer branch. Current from the substation passes through CB-F01, the main-line recloser and the fuse cutout (FCO). The fuse only protects its branch. A fault ahead of the recloser lies outside its downstream zone.</p>
+          <h3>1. Can the fuse survive the fast shots?</h3>
+          <div class="formula">t<sub>MM</sub>(I<sub>FCO</sub>) − K × t<sub>fast, clear</sub>(I<sub>AR</sub>) ≥ 0</div>
+          <p>Minimum melting (MM) marks the earliest start of fuse melting. For this example with two fast shots, K = 1.35 illustrates the allowance for fuse heating and tolerances in Eaton’s coordination guide. This factor depends on the products and sequence. A fuse-blowing scheme omits the fast shots for this branch.</p>
+          <h3>2. Can the fuse clear before a slow trip?</h3>
+          <div class="formula">Δt<sub>branch</sub> = t<sub>slow, op</sub>(I<sub>AR</sub>) − t<sub>TC</sub>(I<sub>FCO</sub>) ≥ 0.20 s</div>
+          <p>Total clearing (TC) includes melting and arcing. Both strategies allow the branch fuse to interrupt a persistent fault before the slow element issues a trip. Fuse-blowing can sacrifice the fuse even for a temporary fault, while avoiding a fast interruption of the entire recloser zone.</p>
+          <h3>3. Does the feeder relay wait long enough?</h3>
+          <div class="formula">Δt<sub>backup</sub> = t<sub>relay, op</sub>(I<sub>relay</sub>) − t<sub>slow, clear</sub>(I<sub>AR</sub>) ≥ 0.20 s</div>
+          <p>The relay must allow the recloser to finish interrupting the fault. The two 0.20 s intervals are classroom assumptions. A negative interval reverses the order. A small positive interval can still be below the chosen allowance.</p>
+          <h3>Why coordination can fail</h3>
+          <p><strong>High current.</strong> The melting time may fall below the fastest attainable clearing time. An upstream instantaneous element can also bypass the intended delay. The example graph omits instantaneous overrides and thermal memory beyond the illustrative factor.</p>
+          <p><strong>Distributed generation (DG).</strong> A source between the recloser and FCO feeds the branch without passing through the upstream devices. At 800 A, enable DG to see the fuse move to 1,400 A. This example adds steady, in-phase contributions. Continued DG supply after opening, direction, inverter limits and disconnection times need separate analysis.</p>
+          <button class="sourceLink" data-ref="grading">Coordination and curve references <i data-icon="more"></i></button>
+        </div>
+      </article>
+      <div id="chapterFoot"></div>
+    </section>
+    <section id="future" role="tabpanel" hidden></section>
+  </main>
+  <footer class="container"><span>EE4116E &nbsp;·&nbsp; Hanoi University of Science and Technology</span><span>Classroom model &nbsp;·&nbsp; Milestone 1</span></footer>
+  <dialog id="modal" aria-labelledby="dialogTitle"><div class="mhead"><h2 id="dialogTitle"></h2><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div id="dialogBody"></div></dialog>
+  <noscript>This application needs JavaScript. Open the preview in a browser with JavaScript enabled.</noscript>
+  <script src="static/content.js"></script>
+  <script src="static/hardware.js"></script>
+  <script src="static/exercises.js"></script>
+  <script src="static/app.js"></script>
+</body>
+</html>
