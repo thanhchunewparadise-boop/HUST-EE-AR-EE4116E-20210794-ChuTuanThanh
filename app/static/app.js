@@ -30,7 +30,7 @@ function quiz(i=0,score=0){
  });
 }
 function drawTabs(){
- byId('tabs').innerHTML=tabs.map(([hash,symbol,title],i)=>`<a id="tab${i}" title="Tab ${i+1} · ${title}" role="tab" aria-controls="${i?'future':'theory'}" href="#${hash}">${icon(symbol)}${title}</a>`).join('');
+ byId('tabs').innerHTML=tabs.map(([hash,symbol,title],i)=>`<a id="tab${i}" title="Tab ${i+1} · ${title}" role="tab" aria-controls="${i===0?'theory':i<=2?'network':'future'}" href="#${hash}">${icon(symbol)}${title}</a>`).join('');
  byId('lessons').innerHTML=chapters.map(([hash,label],i)=>`<a href="#${hash}"><span>0${i+1}</span>${label}</a>`).join('');
  byId('tabs').onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
@@ -54,11 +54,12 @@ function futurePage(index){
 }
 function navigate(){
  stopPlayback();
- const hash=location.hash.slice(1);
+ const hash=location.hash.slice(1)||'source';
  const chapter=Math.max(chapters.findIndex(c=>c[0]===hash),0);
  const moduleIndex=Math.max(tabs.findIndex(c=>c[0]===hash),0);
  byId('theory').hidden=!!moduleIndex;
- byId('future').hidden=!moduleIndex;
+ byId('future').hidden=moduleIndex<=2;
+ byId('network').hidden=!(moduleIndex===1||moduleIndex===2);
  many('[role=tab]').forEach((tab,i)=>{
     tab.setAttribute('aria-selected',moduleIndex===i);
     tab.tabIndex=moduleIndex===i?0:-1;
@@ -67,7 +68,8 @@ function navigate(){
  const bar=byId('tabs');
  bar.scrollLeft=shown.offsetLeft-bar.offsetLeft-(bar.clientWidth-shown.offsetWidth)/2;
  document.title=(moduleIndex?tabs[moduleIndex][2]:chapters[chapter][1])+' · Recloser Lab';
- if(moduleIndex)futurePage(moduleIndex);
+ if(moduleIndex>2)futurePage(moduleIndex);
+ else if(moduleIndex)networkUI.show(moduleIndex);
  else {
    many('.lesson').forEach((el,i)=>el.hidden=i!==chapter);
    many('#lessons a').forEach((a,i)=>i===chapter?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -88,7 +90,7 @@ function bind(){
  byId('close').onclick=()=>byId('modal').close();
  byId('references').onclick=()=>showSources();
  many('[data-ref]').forEach(b=>b.onclick=()=>showSources(b.dataset.ref));
- byId('about').onclick=()=>openModal('About Recloser Lab',`<div class="about"><h3>Chu Tuan Thanh · 20210794</h3><p>Hanoi University of Science and Technology<br>EE4116E · Power System Automation · 2026.1</p><p><strong>Milestone 1</strong> includes the theory lessons and seven-tab application structure. Tabs 2–7 describe work planned for the next milestones.</p><p>The reference platform is Schneider Electric PowerLogic ADVC with WSOS5 and PMSet U-Series switchgear.</p><p>This independent classroom model uses illustrative settings and cannot control equipment.</p><p>Use the arrow keys on the main tabs to switch modules. Escape closes a dialog.</p></div>`);
+ byId('about').onclick=()=>openModal('About Recloser Lab',`<div class="about"><h3>Chu Tuan Thanh · 20210794</h3><p>Hanoi University of Science and Technology<br>EE4116E · Power System Automation · 2026.1</p><p><strong>Milestone 2</strong> includes theory, the source and feeder editors, and a Python short-circuit study. Tabs 4–7 outline later work.</p><p>The reference platform is Schneider Electric PowerLogic ADVC with WSOS5 and PMSet U-Series switchgear.</p><p>This independent classroom model uses illustrative settings and cannot control equipment.</p><p>Use the arrow keys on the main tabs to switch modules. Escape closes a dialog.</p></div>`);
  byId('quiz').onclick=()=>quiz();
  // Fragment links aid browser navigation. Use pushState to avoid jumping past the toolbar.
  document.addEventListener('click',e=>{
@@ -104,7 +106,7 @@ function bind(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayback()});
 }
 async function main(){
- bind();navigate();
+ bind();navigate();networkUI.start();
  const status=byId('status');
  try{
     if(window.bundledLessons){

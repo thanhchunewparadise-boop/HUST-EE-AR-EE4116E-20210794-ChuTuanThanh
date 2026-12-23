@@ -1,0 +1,99 @@
+{
+  "version": "EE4116E-M2",
+  "source": {
+    "mode": "mva",
+    "value": 2500,
+    "xr": 10
+  },
+  "transformer": {
+    "mva": 40,
+    "uk_pct": 10.5,
+    "loss_kw": 180,
+    "group": "YNd11"
+  },
+  "ground": {
+    "mode": "impedance",
+    "r0": 0.2,
+    "x0": 1.2,
+    "rn": 20,
+    "xn": 0,
+    "capacitance_uf": 0
+  },
+  "fault_r": 0,
+  "ar_node": 2,
+  "segments": [
+    {
+      "km": 2.4,
+      "conductor": "ACSR-95",
+      "r1": 0.32,
+      "x1": 0.36,
+      "r0": 0.5,
+      "x0": 1.14
+    },
+    {
+      "km": 3.6,
+      "conductor": "ACSR-95",
+      "r1": 0.32,
+      "x1": 0.36,
+      "r0": 0.5,
+      "x0": 1.14
+    },
+    {
+      "km": 2.2,
+      "conductor": "ACSR-70",
+      "r1": 0.44,
+      "x1": 0.38,
+      "r0": 0.62,
+      "x0": 1.23
+    },
+    {
+      "km": 1.8,
+      "conductor": "XLPE-150",
+      "r1": 0.21,
+      "x1": 0.11,
+      "r0": 0.62,
+      "x0": 0.33
+    }
+  ],
+  "loads": [
+    {
+      "node": 1,
+      "kva": 400,
+      "fuse": "15K",
+      "lateral": {
+        "km": 0.35,
+        "conductor": "ACSR-70",
+        "r1": 0.44,
+        "x1": 0.38,
+        "r0": 0.62,
+        "x0": 1.23
+      }
+    },
+    {
+      "node": 3,
+      "kva": 630,
+      "fuse": "25K",
+      "lateral": {
+        "km": 0.6,
+        "conductor": "ACSR-70",
+        "r1": 0.44,
+        "x1": 0.38,
+        "r0": 0.62,
+        "x0": 1.23
+      }
+    },
+    {
+      "node": 4,
+      "kva": 1000,
+      "fuse": "40T",
+      "lateral": {
+        "km": 0.25,
+        "conductor": "XLPE-150",
+        "r1": 0.21,
+        "x1": 0.11,
+        "r0": 0.62,
+        "x0": 0.33
+      }
+    }
+  ]
+}

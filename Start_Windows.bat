@@ -13,7 +13,7 @@ python -m venv .venv
 if errorlevel 1 goto fail
 
 :dependencies
-".venv\Scripts\python.exe" -c "import fastapi,uvicorn" >nul 2>nul
+".venv\Scripts\python.exe" -c "import fastapi,uvicorn,numpy; from pydantic import model_validator" >nul 2>nul
 if not errorlevel 1 goto run
 echo Installing local Python dependencies...
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt

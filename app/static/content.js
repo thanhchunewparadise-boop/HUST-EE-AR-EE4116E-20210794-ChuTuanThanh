@@ -3,6 +3,10 @@
 const byId = id => document.getElementById(id);
 const many = query => [...document.querySelectorAll(query)];
 const icons = {
+ upload:'M12 16V3M6 9l6-6 6 6M3 15v5h18v-5',
+ download:'M12 3v13M6 10l6 6 6-6M3 15v5h18v-5',
+ trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',
+ edit:'m4 16 12-12 4 4L8 20H4zM14 6l4 4M14 20h7', 
  book:'M12 6C9 4 6 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15',
  tower:'M5 22 12 2l7 20M3 9h18M6 5h12M2 14h20M8 14l9 6M16 14l-9 6M4 9v2M20 9v2',
  branch:'M5 8v8M8 5h4q2 0 2 2v8q0 2 2 2M14 10q0-2 2-2h1M2 2h6v6H2ZM2 16h6v6H2ZM17 5h5v5h-5ZM17 15h5v5h-5Z',
@@ -29,12 +33,8 @@ function icon(key){
 }
 const tabs = [
  ['hardware','book','Theory'],
- ['source','tower','Source & substation',2,'110 kV source and 110/24 kV substation',
- 'The source and transformer set the upstream impedance for feeder fault calculations.',
- [['110 kV source','Short-circuit power or system reactance, plus the X/R ratio.'],['Power transformer','Rated MVA, short-circuit voltage, load losses and vector group.'],['Ground return path','The YNd11 delta secondary has no winding neutral. Specify the 24 kV grounding arrangement and its zero-sequence path before modelling earth faults.']]],
- ['feeder','branch','Feeder & loads',2,'24 kV feeder and loads',
- 'Build the feeder one line segment at a time, from CB-F01 to the transformer branches.',
- [['Line segments','Length, conductor type and positive- and zero-sequence impedance.'],['Equipment locations','Recloser position, taps and 24/0.4 kV distribution transformers.'],['Fuse cutouts','Select K or T links, ratings, minimum-melting and total-clearing curves.']]],
+ ['source','tower','Source & substation'],
+ ['feeder','branch','Feeder & loads'],
  ['relay','shield','Feeder relay',3,'Feeder protection relay',
  'CB-F01 protects the beginning of the feeder and backs up downstream devices.',
  [['Phase protection','50P and 51P elements with primary-current pickup.'],['Earth protection','50N and 51N elements with residual-current pickup.'],['Timing','Standard, very and extremely inverse IEC curves, plus definite time.']]],
@@ -51,6 +51,13 @@ const tabs = [
 const chapters=[['hardware','Hardware'],['cycle','Reclosing cycle'],['logic','AR logic & blocking'],['grading','Protection coordination']];
 const manual='https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_';
 const references={
+ network:['Network and fuse calculations',
+  ['Schneider Electric · Electrical Installation Guide','Source, transformer and line impedances','https://www.electrical-installation.org/enwiki/3-phase_short-circuit_current_%28Isc%29_at_any_point_within_a_LV_installation'],
+  ['SEL · Symmetrical components, part 1','Sequence networks and unsymmetrical faults','https://cdn.selinc.com/assets/Literature/Publications/White%20Papers/LWP0010-01_TutorialSymmetrical-Pt1_AR_20130422.pdf'],
+  ['Schneider Electric · Grounding','System grounding and neutral impedances','https://productinfo.se.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemGrounding-A49F6611'],
+  ['IEC TS 60871-3:2015 · Tables 1–2','K and T melting limits from ANSI C37.42-1989','https://webstore.iec.ch/en/publication/22774'],
+  ['S&C Electric · Positrol','Product time-current data for K and T fuse links','https://www.sandc.com/en/products--services/products/positrol-fuse-links/']],
+
  equipment:['Equipment and arc interruption',
   ['Schneider Electric · N00-805','PMSet U-Series three-phase recloser catalogue','https://www.se.com/nl/en/download/document/N00-805/'],
   ['Schneider Electric · N00-809','U-Series switchgear and PowerLogic ADVC controller','https://www.se.com/in/en/download/document/N00-809/'],

@@ -7,6 +7,7 @@
   <title>Recloser Lab · EE4116E</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5682c' rx='7'/%3E%3Cpath d='M4 21h7l11-11M21 21h7' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/network.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to lesson</a>
@@ -219,14 +220,46 @@
       </article>
       <div id="chapterFoot"></div>
     </section>
+    <section id="network" role="tabpanel" hidden>
+      <div class="headline">
+        <h1 id="netTitle">Source &amp; substation</h1>
+        <div class="netActions">
+          <button class="button" id="importNet"><i data-icon="upload"></i>Load JSON</button>
+          <input type="file" id="netFile" accept=".json,application/json" hidden>
+          <button class="button" id="exportNet"><i data-icon="download"></i>Save JSON</button>
+          <button class="button primary" id="recalculate"><i data-icon="bolt"></i>Calculate</button>
+        </div>
+      </div>
+      <div class="studyBar">
+        <label>Study <select id="caseName" aria-label="Load an example network"></select></label>
+        <span id="caseInfo"></span>
+        <span id="netState" role="status">Loading example…</span>
+      </div>
+      <div id="netProblem" role="alert" hidden></div>
+      <div id="netBody">
+        <div id="netSource">
+          <div id="sourceFields" class="panel"></div>
+          <div id="sourceAnswer" class="answerCol"></div>
+        </div>
+        <div id="netFeeder" hidden>
+          <div id="feederMap" class="panel grid-bg"></div>
+          <div id="feederControls" class="panel"></div>
+        </div>
+        <div id="netWarnings" hidden></div>
+      </div>
+      <div id="studyFoot"><button id="method" class="textbutton"><i data-icon="book"></i>Model &amp; assumptions</button>
+        <button id="netRefs" class="textbutton">Engineering sources <i data-icon="more"></i></button></div>
+    </section>
     <section id="future" role="tabpanel" hidden></section>
   </main>
-  <footer class="container"><span>EE4116E &nbsp;·&nbsp; Hanoi University of Science and Technology</span><span>Classroom model &nbsp;·&nbsp; Milestone 1</span></footer>
+  <footer class="container"><span>EE4116E &nbsp;·&nbsp; Hanoi University of Science and Technology</span><span>Classroom model &nbsp;·&nbsp; Milestone 2</span></footer>
   <dialog id="modal" aria-labelledby="dialogTitle"><div class="mhead"><h2 id="dialogTitle"></h2><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div id="dialogBody"></div></dialog>
   <noscript>This application needs JavaScript. Open the preview in a browser with JavaScript enabled.</noscript>
   <script src="static/content.js"></script>
   <script src="static/hardware.js"></script>
   <script src="static/exercises.js"></script>
+  <script src="static/network_diagrams.js"></script>
+  <script src="static/network.js"></script>
   <script src="static/app.js"></script>
 </body>
 </html>

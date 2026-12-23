@@ -28,7 +28,19 @@ The reference controller is Schneider Electric PowerLogic ADVC with WSOS5. The a
 
 The Eaton guide discusses particular recloser and fuse-link combinations. Its factor of 1.35 for a two-fast sequence is an example of a coordination allowance. Use manufacturer-specific limits for a real combination. The 0.20 s criteria, IEC pickup settings, mechanical delays, DG magnitude, dead times, reclaim time and fuse equations in this lesson are selected for instruction. They are independent of a validated Schneider setting group.
 
-The future 24 kV earth-fault study must identify the actual grounding path for the delta winding. See Schneider Electric on [transformer vector groups](https://www.se.com/ng/en/faqs/FA338393/) and [delta secondary neutral availability](https://www.se.com/us/en/faqs/FA123842/).
+The 24 kV YNd11 example uses a separate earthing transformer on the delta side. See Schneider Electric on [transformer vector groups](https://www.se.com/ng/en/faqs/FA338393/) and [delta secondary neutral availability](https://www.se.com/us/en/faqs/FA123842/).
+
+## Network and fuse calculations
+
+- Schneider Electric · Electrical Installation Guide · [Source, transformer and line impedances](https://www.electrical-installation.org/enwiki/3-phase_short-circuit_current_%28Isc%29_at_any_point_within_a_LV_installation)
+- SEL · Symmetrical components, part 1 · [Sequence networks and unsymmetrical faults](https://cdn.selinc.com/assets/Literature/Publications/White%20Papers/LWP0010-01_TutorialSymmetrical-Pt1_AR_20130422.pdf)
+- Schneider Electric · Grounding · [System grounding and neutral impedances](https://productinfo.se.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/SystemGrounding-A49F6611)
+- IEC TS 60871-3:2015 · Tables 1–2 · [K and T melting limits from ANSI C37.42-1989](https://webstore.iec.ch/en/publication/22774)
+- S&C Electric · Positrol · [Product time-current data for K and T fuse links](https://www.sandc.com/en/products--services/products/positrol-fuse-links/)
+
+The installation guide supports the impedance method for the external network, transformer and conductors. The model uses 24 kV and the explicit source X/R input. SEL provides the symmetrical-component basis. The five illustrative networks, impedance presets and format-test CSV are teaching inputs.
+
+Tables 1 and 2 in IEC TS 60871-3:2015 reproduce ANSI C37.42-1989 K and T melting-current limits. The project uses the three reference times for links from 10 A to 100 A. Interpolation between those limits is a classroom approximation. For product data, the S&C page lists separate minimum melting and total clearing curves for K (165-6 and 165-6-2) and T (170-6 and 170-6-2). Supply the appropriate data for the selected product through the CSV importer.
 
 ## Artwork and fonts
 

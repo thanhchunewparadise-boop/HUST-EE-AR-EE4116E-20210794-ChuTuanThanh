@@ -1,0 +1,195 @@
+/* Milestone 2: source editor, feeder drawing and calculation details */
+#network{margin-bottom:22px}
+#network .headline{padding-bottom:16px}
+.netActions,.nhead,.nhead h2,.studyBar,.studyBar label,.inwrap,#netState,
+#studyFoot,.subviews,.subviews button,.nlink,.footControls,.diagramNotes,
+.fselector,.busAmp>div,.equivalent dl>div,.curveKey{
+  display:flex;align-items:center;gap:10px
+}
+.studyBar,.nhead,#studyFoot,.footControls,.diagramNotes,
+.busAmp>div,.equivalent dl>div{justify-content:space-between}
+.netActions .button{min-height:40px;font-size:13.5px}
+#network .button.primary{background:#172f4e}
+#network .button.primary:hover{background:#244c7c}
+.studyBar{gap:16px;margin:0 0 18px}
+.studyBar label{font-size:14px;font-weight:600}
+#caseName{min-width:198px;background-color:#fff;padding-block:7px}
+#caseInfo,.nhelp,.diagramNotes{font-size:13px;color:var(--muted);line-height:1.55}
+#caseInfo{flex:1}
+#netState{font-size:13px;color:#75581b;font-weight:600;gap:7px;white-space:nowrap}
+#netState:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+#netState.ready{color:#087157}
+#netState.bad,#curveError,#lateralError{color:#ad3718}
+#netProblem,#netWarnings{background:#fff1e7;color:#923611;padding:14px 19px;border-radius:10px;font-size:14px;margin:12px 0}
+#netProblem{position:sticky;top:8px;z-index:4;border:1px solid #f0c7af}
+#netWarnings{background:#fff5df;color:#7d5215}
+#netSource{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:22px;align-items:start}
+#sourceFields{padding:0 27px}
+#sourceFields section{padding:22px 0}
+#sourceFields section+section{border-top:1px solid #dee5ed}
+.nhead{margin-bottom:17px;gap:14px}
+.nhead h2{font-size:19px;letter-spacing:-.026em}
+.nhead h2>.icon{color:#c45017;width:21px;height:21px}
+.voltage{color:#53687e;font:12px var(--mono);letter-spacing:.01em}
+#network .seg button{padding:5px 14px;min-width:58px}
+#network .seg button:disabled{opacity:1}
+#network .seg button[aria-pressed=true]{color:var(--rust)}
+.nfield{display:block;min-width:0;font-size:13px;color:#405169;font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.nfield>span+.inwrap,.nfield>span+select{margin-top:7px}
+.nfield select,.inwrap,.branchEdit input{height:42px;width:100%;border:1px solid #c6d1de;border-radius:8px;background-color:white;color:var(--ink);font-size:15px;font-weight:400}
+.nfield input,.nfield select,.studyBar select{min-width:0}
+.nfield select,.studyBar select{line-height:1.3;padding-top:7px;padding-bottom:7px}
+.nfield select:disabled,.nfield input:disabled,.studyBar select:disabled{opacity:1;-webkit-text-fill-color:#314963;cursor:default}
+.inwrap{gap:0}
+.inwrap input,.branchEdit input{padding:8px 12px;min-width:0;flex:1;font-size:15px;font-variant-numeric:tabular-nums;cursor:text}
+.inwrap input{width:100%;background:transparent;border:none;font-weight:400;color:var(--ink)}
+.inwrap input:focus-visible{outline:none}
+.inwrap:focus-within,.nfield select:focus-visible{border-color:#3a73aa;box-shadow:0 0 0 3px #5283b321;outline:none}
+.inwrap:has(input:invalid){border-color:#c74719;background:#fff6ed}
+.inwrap>span{padding-right:12px;color:#607087;font-size:13px;font-weight:400}
+.nhelp{margin-top:11px}
+.nhelp+.pair{margin-top:15px}
+.answerCol{display:flex;flex-direction:column;gap:18px;min-width:0}
+.equivalent,.busResult{padding:24px 28px}
+.equivalent,.grid-bg#feederMap{border-color:#142d47}
+.equivalent svg{width:100%;height:auto;max-height:187px}
+.equivalent dl{margin:13px 0 0}
+.equivalent dl>div{gap:14px;border-top:1px solid #a4c5e12b;padding:11px 0}
+.equivalent dl>div:last-child{padding-bottom:0}
+.equivalent dt{font-size:13.5px;color:#d8e7f8}
+.equivalent dd{margin:0;color:#f4f8ff;font:14px var(--mono);text-align:right}
+.equivalent dl>div:nth-child(3) dd{color:#ffae7b}
+.equivalent dl>div:last-child dd{color:#88e6c5}
+.busAmp{margin-bottom:18px}
+.busAmp b{display:inline-block;min-width:45px;color:#253b57}
+.busAmp strong{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.busAmp>div{font-size:14px;color:#475e77}
+.ampTrack{border-radius:12px;background:#edf2f7;margin-top:7px;height:7px;overflow:hidden}
+.ampTrack i{height:100%;background:#326fa9;border-radius:10px}
+.busAmp:nth-child(3) i{background:#dc6c31}
+.busAmp:nth-child(4) i{background:#188775}
+.answerCol>a{min-height:47px}
+#studyFoot{margin:23px 0 32px}
+#studyFoot button{font-size:13px}
+#netBody.stale #sourceAnswer,#netBody.stale #feederMap,
+#netBody.stale .derived,#netBody.stale #otherBasis{visibility:hidden;pointer-events:none}
+#netBody.stale #sourceAnswer:before{content:'The current inputs need a valid calculation.';display:block;visibility:visible;color:var(--muted);font-size:14px;text-align:center;padding-top:30px}
+#feederMap{padding:21px 26px 15px}
+#feederMap h2{font-size:20px}
+#feederMap .nhead{margin-bottom:2px}
+#feederMap .nhead p{color:#c3d6e7;font-size:13px;margin-top:3px}
+#feederMap svg{display:block;margin:auto}
+#feederMap .nhead .icon{display:inline}
+.fselector{padding:4px;background:#091a2d9e;border:1px solid #c7e5ff40;border-radius:9px;gap:3px}
+.fselector button{font-size:13px;color:#daeafe;font-weight:600;padding:8px 15px;border-radius:5px}
+.fselector button:hover{background:#ffffff12}
+.fselector button[aria-pressed=true]{background:#f4f8fc;color:#142d4b}
+.slScroll{width:100%;overflow:auto;scrollbar-color:#89a2bc #142b44;scrollbar-width:thin}
+.nodeMark{cursor:pointer}
+.nodeMark:hover text,.nodeMark:focus text{fill:#ffb287}
+.nodeMark:focus{outline:none}
+.nodeMark:hover circle,.nodeMark:focus circle{stroke:#ffa265;stroke-width:3}
+.diagramNotes{font-size:12px;color:#c0d0e1;border-top:1px solid #c8e4fe30;padding-top:12px}
+#feederControls{margin-top:20px;padding:21px 25px;min-width:0}
+.subviews{gap:9px;flex-wrap:wrap}
+.subviews button{padding:9px 12px;border-radius:7px;font-size:14px;letter-spacing:-.012em;font-weight:600;color:#516279}
+.subviews button:hover{background:#edf2f8}
+.subviews button[aria-pressed=true]{background:#1b3554;color:#fff}
+.subviews button span{font:13px var(--mono);color:#6a7c95}
+.subviews button[aria-pressed=true] span{color:#ffb281}
+.workspaceBar .button{font-size:13px;flex:none}
+#feederControls .table-wrap{margin:15px 0 10px}
+#feederControls table{font-variant-numeric:tabular-nums;white-space:nowrap}
+#feederControls th{color:#455c75;font-size:12.5px}
+#feederControls th,#feederControls td{padding:10px 12px}
+#feederControls td small{display:block;color:var(--muted);font-size:11px}
+#feederControls .inwrap,#feederControls .nfield select{height:37px}
+#feederControls .nfield select{min-width:114px;padding-left:9px;padding-right:28px;background-position:right 7px center;font-size:14px}
+#feederControls .inwrap{min-width:76px}
+#feederControls .inwrap input{padding:6px 9px;font-size:14px}
+#feederControls .taps td:nth-child(7) select{min-width:85px}
+#feederControls .taps td:nth-child(2) select{min-width:92px}
+#feederControls table.editor td:last-child{width:42px}
+#feederControls .wires td:nth-child(2){width:19%}
+#feederControls tr:hover td{background:#f7fafe}
+.trash{display:grid;place-items:center;padding:7px;border-radius:5px;font-size:13px;color:#6a7e95}
+.trash:enabled:hover{color:#b33f14;background:#fff0e6}
+.nlink{color:#225b8e;font-weight:600;gap:5px;white-space:nowrap;font-size:13.5px}
+.nlink:hover{color:var(--rust)}
+.nlink .icon{width:15px}
+.footControls{border-top:1px solid #e3e9f1;margin-top:18px;padding-top:18px;gap:20px}
+.footControls .nfield{display:flex;align-items:center;gap:12px;white-space:nowrap}
+#feederControls .footControls .nfield select{margin:0;width:126px}
+.footControls .nhelp{margin:0;flex:1}
+.footControls .textbutton{white-space:nowrap;font-size:13px}
+#resultsTable tr td:nth-child(n+3):nth-child(-n+6),#resultsTable th:nth-child(n+3):nth-child(-n+6){text-align:right}
+#resultsTable td:nth-child(4){font-weight:600;color:#144965}
+.eq{margin:17px 0;padding-bottom:15px;border-bottom:1px solid #dce5ef}
+.eq h3{font-size:15px;margin-bottom:8px}
+.eq div{font-family:Cambria,Georgia,serif;line-height:1.72;color:#334e6b;font-size:16px;overflow-wrap:anywhere}
+.eq div:last-child{color:#0a7156}
+.mathDetail>p:first-child{margin:0!important}
+.branchEdit>.pair,.branchEdit .button,.branchEdit input{margin-top:13px}
+.branchEdit input{display:block;font-weight:400}
+.curveKey{justify-content:center;flex-wrap:wrap;font-size:12px}
+.curveKey span:before{content:'';display:inline-block;width:17px;height:3px;background:#07796b;vertical-align:middle;margin-right:7px}
+.curveKey span+span:before{background:#c25120}
+.curveView h3{font-size:16px;margin-top:18px}
+.curveView .nhead h3{margin:0}
+.curveView tbody td,.curveView th{font-size:13px;padding:9px}
+.curveView .table-wrap{max-height:248px}
+.curveView code{display:block;overflow-wrap:anywhere;color:#1c496e;background:#f1f6fa;padding:8px;font-size:13px;margin:12px 0}
+.curveImport{border-top:1px solid var(--line);margin-top:19px}
+.curveImport input{max-width:100%;font-size:13px;margin:10px 0}
+.curveView svg{width:100%}
+@media(max-width:1080px){
+  #netSource{gap:16px;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  .equivalent,.busResult{padding:21px}.equivalent dd{font-size:12.5px}
+  .equivalent dt{font-size:13px}
+  .nhead h2{font-size:18px}
+  #sourceFields{padding:0 21px}
+  .netActions{gap:7px}
+  .subviews button{font-size:13px;padding:10px 9px}
+}
+@media(max-width:890px){
+  #netSource{grid-template-columns:1fr}
+  #network .headline,.studyBar,.workspaceBar,.footControls{flex-wrap:wrap}
+  #caseInfo{min-width:145px}
+  #netBody.stale #sourceAnswer{display:none}
+  #sourceFields,.busResult,.equivalent{padding:0 19px}
+  .busResult,.equivalent{padding-block:21px}
+  .equivalent dd{font-size:14px}
+  .equivalent svg{max-height:163px}
+  #feederControls,#feederMap{padding:17px}
+  .subviews{gap:3px}
+}
+@media(max-width:650px){
+  .netActions{width:100%;flex-wrap:wrap;gap:8px}.netActions .button{font-size:12px;padding:8px 11px;flex:1;white-space:nowrap;gap:5px}
+  .netActions .icon{display:none}
+  .studyBar{gap:8px}
+  .studyBar label{flex:1}
+  #caseInfo{order:3;flex-basis:100%}
+  #caseName{min-width:120px;max-width:182px}
+  #netState{font-size:11.5px}
+  .nhead{gap:8px;flex-wrap:wrap}
+  .pair{gap:13px}
+  .nfield,.nhelp,#caseInfo{font-size:12px}
+  .nfield select{font-size:14px}
+  .curveView .table-wrap{max-height:295px}
+  .equivalent dd{font-size:12px}.equivalent dt{font-size:12px}
+  .inwrap input{padding:8px;font-size:14px}.inwrap>span{padding-right:8px;font-size:11px}
+  .busAmp>div{font-size:13px}.busAmp strong{font-size:15px}
+  #studyFoot button{font-size:12px}
+  .footControls,.footControls .nfield{flex-wrap:wrap}
+  .footControls .nhelp{flex-basis:100%;order:3}
+  .diagramNotes{font-size:11px;flex-wrap:wrap}
+  .subviews{flex-wrap:nowrap;overflow-x:auto;width:100%}
+  .subviews button{white-space:nowrap;font-size:12.5px}
+  .nhead .fselector{margin:6px 0}
+  .fselector button{padding:6px 12px}
+  .nhead h2{font-size:17px}
+  .voltage{font-size:11px}
+  .workspaceBar .button{min-height:36px;padding:6px 9px}
+  #feederControls{padding-inline:12px}
+}
