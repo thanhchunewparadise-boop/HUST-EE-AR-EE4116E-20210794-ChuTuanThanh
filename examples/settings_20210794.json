@@ -1,0 +1,259 @@
+{
+  "version": "EE4116E-M3",
+  "student_id": "20210794",
+  "network": {
+    "version": "EE4116E-M2",
+    "source": {
+      "mode": "mva",
+      "value": 2500,
+      "xr": 10
+    },
+    "transformer": {
+      "mva": 40,
+      "uk_pct": 10.5,
+      "loss_kw": 180,
+      "group": "YNd11"
+    },
+    "ground": {
+      "mode": "impedance",
+      "r0": 0.2,
+      "x0": 1.2,
+      "rn": 20,
+      "xn": 0,
+      "capacitance_uf": 0
+    },
+    "fault_r": 0,
+    "ar_node": 2,
+    "segments": [
+      {
+        "conductor": "ACSR-95",
+        "km": 2.4,
+        "r1": 0.32,
+        "x1": 0.36,
+        "r0": 0.5,
+        "x0": 1.14
+      },
+      {
+        "conductor": "ACSR-95",
+        "km": 3.6,
+        "r1": 0.32,
+        "x1": 0.36,
+        "r0": 0.5,
+        "x0": 1.14
+      },
+      {
+        "conductor": "ACSR-70",
+        "km": 2.2,
+        "r1": 0.44,
+        "x1": 0.38,
+        "r0": 0.62,
+        "x0": 1.23
+      },
+      {
+        "conductor": "XLPE-150",
+        "km": 1.8,
+        "r1": 0.21,
+        "x1": 0.11,
+        "r0": 0.62,
+        "x0": 0.33
+      }
+    ],
+    "loads": [
+      {
+        "node": 1,
+        "kva": 400,
+        "fuse": "15K",
+        "lateral": {
+          "conductor": "ACSR-70",
+          "km": 0.35,
+          "r1": 0.44,
+          "x1": 0.38,
+          "r0": 0.62,
+          "x0": 1.23
+        },
+        "curve": null
+      },
+      {
+        "node": 3,
+        "kva": 630,
+        "fuse": "25K",
+        "lateral": {
+          "conductor": "ACSR-70",
+          "km": 0.6,
+          "r1": 0.44,
+          "x1": 0.38,
+          "r0": 0.62,
+          "x0": 1.23
+        },
+        "curve": null
+      },
+      {
+        "node": 4,
+        "kva": 1000,
+        "fuse": "40T",
+        "lateral": {
+          "conductor": "XLPE-150",
+          "km": 0.25,
+          "r1": 0.21,
+          "x1": 0.11,
+          "r0": 0.62,
+          "x0": 0.33
+        },
+        "curve": null
+      }
+    ]
+  },
+  "relay": {
+    "50P": {
+      "enabled": true,
+      "pickup_a": 5200,
+      "curve": "DT",
+      "tms": 0.1,
+      "delay_s": 0.035
+    },
+    "51P": {
+      "enabled": true,
+      "pickup_a": 240,
+      "curve": "SI",
+      "tms": 0.24,
+      "delay_s": 0.8
+    },
+    "50N": {
+      "enabled": true,
+      "pickup_a": 850,
+      "curve": "DT",
+      "tms": 0.1,
+      "delay_s": 0.04
+    },
+    "51N": {
+      "enabled": true,
+      "pickup_a": 100,
+      "curve": "SI",
+      "tms": 0.18,
+      "delay_s": 0.7
+    }
+  },
+  "recloser": {
+    "fast": {
+      "50P": {
+        "enabled": true,
+        "pickup_a": 3200,
+        "curve": "DT",
+        "tms": 0.1,
+        "delay_s": 0.018
+      },
+      "51P": {
+        "enabled": true,
+        "pickup_a": 140,
+        "curve": "DT",
+        "tms": 0.1,
+        "delay_s": 0.045
+      },
+      "50N": {
+        "enabled": true,
+        "pickup_a": 750,
+        "curve": "DT",
+        "tms": 0.1,
+        "delay_s": 0.02
+      },
+      "51N": {
+        "enabled": true,
+        "pickup_a": 65,
+        "curve": "DT",
+        "tms": 0.1,
+        "delay_s": 0.06
+      },
+      "SEF": {
+        "enabled": true,
+        "pickup_a": 10,
+        "curve": "DT",
+        "tms": 0.1,
+        "delay_s": 0.8
+      }
+    },
+    "slow": {
+      "50P": {
+        "enabled": true,
+        "pickup_a": 4200,
+        "curve": "DT",
+        "tms": 0.1,
+        "delay_s": 0.025
+      },
+      "51P": {
+        "enabled": true,
+        "pickup_a": 140,
+        "curve": "VI",
+        "tms": 0.32,
+        "delay_s": 0.4
+      },
+      "50N": {
+        "enabled": true,
+        "pickup_a": 800,
+        "curve": "DT",
+        "tms": 0.1,
+        "delay_s": 0.03
+      },
+      "51N": {
+        "enabled": true,
+        "pickup_a": 65,
+        "curve": "VI",
+        "tms": 0.22,
+        "delay_s": 0.45
+      },
+      "SEF": {
+        "enabled": true,
+        "pickup_a": 10,
+        "curve": "DT",
+        "tms": 0.1,
+        "delay_s": 1.5
+      }
+    },
+    "sequence": {
+      "shots": 4,
+      "speeds": [
+        "fast",
+        "fast",
+        "slow",
+        "slow"
+      ],
+      "dead_s": [
+        0.5,
+        5,
+        15
+      ],
+      "reclaim_s": 30
+    },
+    "logic": {
+      "enabled": true,
+      "actions": {
+        "50P": "initiate",
+        "51P": "initiate",
+        "50N": "initiate",
+        "51N": "initiate",
+        "SEF": "lockout"
+      },
+      "phase": {
+        "enabled": true,
+        "threshold_a": 3500,
+        "from_shot": 1
+      },
+      "neutral": {
+        "enabled": true,
+        "threshold_a": 750,
+        "from_shot": 1
+      },
+      "manual_lock": true,
+      "scada_lock": true,
+      "hot_line_tag": false,
+      "low_gas": false,
+      "spring_unready": false
+    }
+  },
+  "margins": {
+    "fast_open_s": 0.035,
+    "slow_open_s": 0.04,
+    "breaker_open_s": 0.05,
+    "min_gap_s": 0.2,
+    "fast_factor": 1.35
+  }
+}

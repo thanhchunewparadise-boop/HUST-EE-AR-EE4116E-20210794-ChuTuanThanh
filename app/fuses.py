@@ -1,7 +1,12 @@
-"""Classroom fuse-link reference bands or user-supplied complete TCCs."""
+"""Fuse data for Tabs 3 and 6. Currents in primary amperes, times in seconds."""
+import json
+from pathlib import Path
+
 import numpy as np
 
 from .network import Load
+
+LINKS = json.loads(Path(__file__).with_name("links.json").read_text(encoding="utf-8"))
 
 # Lower / upper current limits at 300 s, 10 s and 0.1 s (primary A).
 # IEC TS 60871-3:2015, Tables 1-2, reproducing ANSI C37.42-1989.
@@ -32,16 +37,17 @@ def interpolate(points, current):
 
 def characteristic(load: Load, currents: dict) -> dict:
     if load.curve:
-        first = [[p.current_a, p.min_melt_s] for p in load.curve]
-        second = [[p.current_a, p.total_clear_s] for p in load.curve]
-        labels = ["Minimum melting", "Total clearing"]
+        lines = [[[p.current_a, getattr(p, attr)] for p in load.curve]
+                 for attr in ("min_melt_s", "total_clear_s")]
+        source = "Imported CSV"
     else:
-        limits = MELT[load.fuse]
-        first = [[a, t] for (a, _), t in zip(limits, [300, 10, 0.1])]
-        second = [[b, t] for (_, b), t in zip(limits, [300, 10, 0.1])]
-        labels = ["Lower current limit", "Upper current limit"]
+        lines = LINKS[load.fuse]
+        source = "S&C Positrol · " + ("165-6 / 165-6-2" if load.fuse.endswith("K")
+                                      else "170-6 / 170-6-2")
     return {
-        "custom": bool(load.curve), "labels": labels, "lines": [first, second],
-        "at_fault_s": {key: [interpolate(first, i), interpolate(second, i)]
+        "custom": bool(load.curve), "source": source,
+        "band": [[time, a, b] for time, (a, b) in zip([300, 10, .1], MELT[load.fuse])],
+        "labels": ["Minimum melting", "Total clearing"], "lines": lines,
+        "at_fault_s": {key: [interpolate(line, i) for line in lines]
                        for key, i in currents.items()},
     }

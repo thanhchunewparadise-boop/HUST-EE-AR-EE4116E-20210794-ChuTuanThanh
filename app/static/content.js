@@ -35,22 +35,20 @@ const tabs = [
  ['hardware','book','Theory'],
  ['source','tower','Source & substation'],
  ['feeder','branch','Feeder & loads'],
- ['relay','shield','Feeder relay',3,'Feeder protection relay',
- 'CB-F01 protects the beginning of the feeder and backs up downstream devices.',
- [['Phase protection','50P and 51P elements with primary-current pickup.'],['Earth protection','50N and 51N elements with residual-current pickup.'],['Timing','Standard, very and extremely inverse IEC curves, plus definite time.']]],
- ['recloser','sliders','Auto recloser',3,'Auto recloser settings',
- 'The planned settings interface follows the organization of the PowerLogic ADVC and WSOS5.',
- [['Protection group','Fast and slow curves for phase, earth and sensitive earth fault functions.'],['Sequence and interlocks','One to four trips, dead times, reclaim timer, AR initiation matrix and blocking.'],['Upload settings','Export settings_20210794.json and apply the same saved model to simulation.']]],
- ['coordination','chart','Coordination',3,'Time–current coordination',
- 'This workspace will compare the selected equipment curves against calculated fault currents.',
- [['Time–current plot','Fuse minimum melt and total clear, fast and slow AR, and feeder protection.'],['Fault markers','Show the short-circuit current at each recloser and load transformer.'],['Selectivity','Compare the actual timing gaps with the study margins.']]],
- ['simulation','screen','Simulation',4,'Single-line diagram and simulation',
- 'The final simulation will use the network model and uploaded device settings.',
- [['Single-line diagram','Select a fault location, 3P, 2P or 1P-G, temporary or permanent, and playback speed.'],['Control panels','Feeder relay and recloser indications with trip counters and timers.'],['Event log','Millisecond records of all three protection levels for the four demonstration cases.']]]
+ ['relay','shield','Feeder relay'],
+ ['recloser','sliders','Auto recloser'],
+ ['coordination','chart','Coordination'],
+ ['simulation','screen','Simulation']
 ];
 const chapters=[['hardware','Hardware'],['cycle','Reclosing cycle'],['logic','AR logic & blocking'],['grading','Protection coordination']];
 const manual='https://productinfo.se.com/advc-operationsmanual/pkr39809_advc_operations-manual/English/BM_ADVC3%20Operations%20Manual_0000999204.xml/%24/TPC_ADVC3_OM_';
 const references={
+ protection:['Relay timing, AR logic and fuse data',
+  ['Schneider Electric · PKR39809','ADVC trip and reclose settings',manual+'TripSettingsCPT_0001012252'],
+  ['Schneider Electric · PKR39809','High current lockout and active trip',manual+'HighCurrentLockoutHCLCPT_0001030422'],
+  ['SEL · PowerSystemProtection, Table 1','IEC inverse-time constants','https://cdn.selinc.com/assets/Literature/Miscellaneous/RTAC%20Library%20Extension%20Manuals/PowerSystemProtection.pdf?v=20181019-202244#page=9'],
+  ['S&C · Positrol','TCC 165-6, 165-6-2, 170-6 and 170-6-2','https://www.sandc.com/en/products--services/products/positrol-fuse-links/'],
+  ['Eaton · TD132010EN','Fuse coordination example and fast allowance','https://www.eaton.com/content/dam/eaton/products/medium-voltage-power-distribution-control-systems/reclosers/oil-circuit-recloser-and-fuse-link-coordination-information-td132010en.pdf#page=2']],
  network:['Network and fuse calculations',
   ['Schneider Electric · Electrical Installation Guide','Source, transformer and line impedances','https://www.electrical-installation.org/enwiki/3-phase_short-circuit_current_%28Isc%29_at_any_point_within_a_LV_installation'],
   ['SEL · Symmetrical components, part 1','Sequence networks and unsymmetrical faults','https://cdn.selinc.com/assets/Literature/Publications/White%20Papers/LWP0010-01_TutorialSymmetrical-Pt1_AR_20130422.pdf'],

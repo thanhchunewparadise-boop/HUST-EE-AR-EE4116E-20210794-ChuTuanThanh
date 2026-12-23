@@ -40,8 +40,27 @@ The 24 kV YNd11 example uses a separate earthing transformer on the delta side. 
 
 The installation guide supports the impedance method for the external network, transformer and conductors. The model uses 24 kV and the explicit source X/R input. SEL provides the symmetrical-component basis. The five illustrative networks, impedance presets and format-test CSV are teaching inputs.
 
-Tables 1 and 2 in IEC TS 60871-3:2015 reproduce ANSI C37.42-1989 K and T melting-current limits. The project uses the three reference times for links from 10 A to 100 A. Interpolation between those limits is a classroom approximation. For product data, the S&C page lists separate minimum melting and total clearing curves for K (165-6 and 165-6-2) and T (170-6 and 170-6-2). Supply the appropriate data for the selected product through the CSV importer.
+The three IEC TS 60871-3 reference times describe K/T melting-current limits from ANSI C37.42-1989. Tab 3 retains this reference table separately. The plotted pairs in Tabs 3 and 6 use the following product data, unless a branch has a CSV override.
+
+## Milestone 3 · S&C Positrol coordinates
+
+The [S&C product library](https://www.sandc.com/en/products--services/products/positrol-fuse-links/) lists the original numeric workbooks for the universal and extra-performance links. Their internal curve dates are January 20, 1986 for K and December 17, 1984 for T. The program uses the 10, 15, 25, 40, 65 and 100 A ratings for each speed.
+
+| Speed | Minimum melting | Total clearing |
+| --- | --- | --- |
+| K | [165-6](https://www.sandc.com/globalassets/sac-electric/documents/public---documents/sales-manual-library---external-view/tcc-number-165-6.xlsx) | [165-6-2](https://www.sandc.com/globalassets/sac-electric/documents/public---documents/sales-manual-library---external-view/tcc-number-165-6-2.xlsx) |
+| T | [170-6](https://www.sandc.com/globalassets/sac-electric/documents/public---documents/sales-manual-library---external-view/tcc-number-170-6.xlsx) | [170-6-2](https://www.sandc.com/globalassets/sac-electric/documents/public---documents/sales-manual-library---external-view/tcc-number-170-6-2.xlsx) |
+
+Each data set covers a different current range. The importer sorts by primary amperes, uses the earlier melting or later clearing time for repeated current coordinates and makes monotonic corrections on near-vertical portions. It then retains log–log knots to within 0.5% of the normalized times, preserving both endpoints. The maximum measured difference at the 1,777 normalized points was 0.499%. This is an interpolation check only. Product tolerances and operating conditions remain independent.
+
+To reproduce [links.json](../app/links.json), download the four workbooks with the names shown in their URLs to a single folder. Install `openpyxl` as an optional build dependency. Run `python tools/prepare_links.py PATH_TO_FOLDER`, then run the tests and regenerate the HTML snapshot. The workbooks and vendor illustrations are external.
+
+## Milestone 3 · Timing and logic
+
+The SEL Table 1 link above supplies the inverse constants. The ADVC trip settings, HCL and Hot Line Tag pages inform the illustrative control logic. The classroom model uses one shared shot plan, two editable setting groups, explicit enable flags, high-set response delays, generic interlocks and a separate timing test. It is independent of firmware-specific modes and configuration formats.
+
+The fast allowance of 1.35 follows a two-fast example in Eaton TD132010EN. The factor and target interval are editable assumptions. The numerical settings in this project do not constitute approved coordination values. See [the model details and calculations](Milestone_3.md).
 
 ## Artwork and fonts
 
-The schematic equipment was built in Blender from the included Python source and uses illustrative dimensions. No vendor drawings, third-party screenshots or proprietary curve data are embedded. The local Inter and DM Mono fonts are distributed under the SIL Open Font License. The full font licenses are in [app/static/fonts](../app/static/fonts/) and within the offline HTML.
+The schematic equipment was built in Blender from the included Python source and uses illustrative dimensions. The artwork is original. Numeric fuse samples are attributed above. The local Inter and DM Mono fonts are distributed under the SIL Open Font License. The full font licenses are in [app/static/fonts](../app/static/fonts/) and within the offline HTML.

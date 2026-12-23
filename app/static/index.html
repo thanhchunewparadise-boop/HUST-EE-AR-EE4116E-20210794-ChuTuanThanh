@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5682c' rx='7'/%3E%3Cpath d='M4 21h7l11-11M21 21h7' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="static/style.css">
   <link rel="stylesheet" href="static/network.css">
+  <link rel="stylesheet" href="static/protection.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to lesson</a>
@@ -250,9 +251,24 @@
       <div id="studyFoot"><button id="method" class="textbutton"><i data-icon="book"></i>Model &amp; assumptions</button>
         <button id="netRefs" class="textbutton">Engineering sources <i data-icon="more"></i></button></div>
     </section>
-    <section id="future" role="tabpanel" hidden></section>
+    <section id="protection" role="tabpanel" hidden>
+      <div class="headline"><h1 id="pTitle">Feeder relay</h1><div class="pTools">
+        <input type="file" accept=".json,application/json" id="pFile" hidden>
+        <button class="button" id="pLoad"><i data-icon="upload"></i>Load settings</button>
+        <button class="button" id="pReset"><i data-icon="reset"></i>Reset devices</button>
+        <button class="button primary" id="pApply" disabled><i data-icon="download"></i>UPLOAD SETTINGS</button>
+      </div></div>
+      <div class="pStrip"><div id="pContext"></div><span id="pStatus" role="status">Loading network…</span></div>
+      <div role="alert" id="pError" hidden></div>
+      <div id="pMessage" hidden></div>
+      <div id="pBody"></div>
+      <div id="pFoot">
+        <button class="textbutton" id="pHelp"><i data-icon="info"></i>Timing &amp; assumptions</button>
+        <button class="textbutton" id="pRefs">Protection sources <i data-icon="more"></i></button>
+      </div>
+    </section>
   </main>
-  <footer class="container"><span>EE4116E &nbsp;·&nbsp; Hanoi University of Science and Technology</span><span>Classroom model &nbsp;·&nbsp; Milestone 2</span></footer>
+  <footer class="container"><span>EE4116E &nbsp;·&nbsp; Hanoi University of Science and Technology</span><span>Classroom model &nbsp;·&nbsp; Milestone 3</span></footer>
   <dialog id="modal" aria-labelledby="dialogTitle"><div class="mhead"><h2 id="dialogTitle"></h2><button aria-label="Close dialog" id="close"><i data-icon="x"></i></button></div><div id="dialogBody"></div></dialog>
   <noscript>This application needs JavaScript. Open the preview in a browser with JavaScript enabled.</noscript>
   <script src="static/content.js"></script>
@@ -260,6 +276,8 @@
   <script src="static/exercises.js"></script>
   <script src="static/network_diagrams.js"></script>
   <script src="static/network.js"></script>
+  <script src="static/coordination.js"></script>
+  <script src="static/protection.js"></script>
   <script src="static/app.js"></script>
 </body>
 </html>

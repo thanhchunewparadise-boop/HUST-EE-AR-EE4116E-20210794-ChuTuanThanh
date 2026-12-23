@@ -137,7 +137,7 @@ const networkUI = (() => {
         <thead><tr>${headings.map(s=>'<th>'+s+'</th>').join('')}</tr></thead>
         <tbody>${items.map(lines?lineRow:loadRow).join('')}</tbody>
       </table></div>
-      <p class="nhelp">${lines?'Enter R₁, X₁, R₀ and X₀ in Ω/km. Editing a preset impedance switches the line to Custom. Move any devices off a node before deleting its incoming segment.':'Each 24/0.4 kV unit has its own 24 kV fused branch. Select the conductor to edit its impedances, or the curve to inspect the K/T limits and load manufacturer data.'}</p>`}
+      <p class="nhelp">${lines?'Enter R₁, X₁, R₀ and X₀ in Ω/km. Editing a preset impedance switches the line to Custom. Move any devices off a node before deleting its incoming segment.':'Each 24/0.4 kV unit has its own 24 kV fused branch. Select a conductor to edit its impedances. Open t–I for S&C Positrol curves or to load a product CSV.'}</p>`}
       <div class="footControls">
         ${menu('ar_node','Recloser location',nodeOptions())}
         <p class="nhelp">The recloser precedes the taps at its node. N0 is the bus upstream of CB-F01.</p>
@@ -221,7 +221,7 @@ const networkUI = (() => {
     <p>The examples and conductor presets are editable teaching values. Confirm conductor temperature, geometry, cable bonding and measured sequence impedances for a specific network.</p>
     <p>For YNd11 or YNd1, enter the zero-sequence impedance of an external earthing transformer. For Dyn11, enter the corresponding LV star winding value. The solver adds 3Zₙ once. In isolated mode it uses the specified lumped shunt capacitance only.</p>
     <p>Transformer kVA determines rated primary current. Static loads, LV transformer leakage, motor and DG contributions are excluded from 24 kV fault currents. Every T point is on the primary side of its transformer.</p>
-    <p>K and T link bands show melting-current limits at three reference times. A complete product curve can be attached to each branch as a CSV. Neither curve changes the prospective current.</p>
+    <p>Each K or T link uses separate S&C Positrol melting and clearing curves. A custom CSV overrides both. Prospective current is independent of the fuse curve.</p>
     <p>This is an educational study. Equipment selection and a full IEC 60909 study require additional data.</p></div>`);
   }
 
@@ -255,15 +255,14 @@ const networkUI = (() => {
   function openCurve(i){
     if(!valid)return;
     const p=pointFor('T'+(i+1)),t=p.tcc;
-    const data=t.lines[0].map(([x,y],j)=>t.custom?[x,y,t.lines[1][j][1]]:[y,x,t.lines[1][j][0]]);
-    const heading=t.custom?['Primary A','Min. melt (s)','Total clear (s)']:['Time (s)','Lower limit (A)','Upper limit (A)'];
     const times=names.map(k=>[k,fmt(p.amps[k],2),...t.at_fault_s[k].map(v=>v===null?'—':Number(v.toPrecision(4))+' s')]);
     openModal(p.id+' · '+p.fuse+' fuse link',`<div class="curveView">
-    <div class="nhead"><h3>${t.custom?'Imported fuse characteristics':'Reference melting band'}</h3><span class="voltage">24 kV side</span></div>
+    <div class="nhead"><h3>${t.custom?'Imported fuse characteristics':'S&C Positrol fuse link'}</h3><span class="voltage">24 kV side</span></div>
     ${diagrams.curve(t)}
     <div class="curveKey"><span>${t.labels[0]}</span><span>${t.labels[1]}</span></div>
-    <p>${t.custom?'Times use log-log interpolation of the uploaded primary current data.':'IEC TS 60871-3:2015, Tables 1–2. The two lines join melting-current limits at 300, 10 and 0.1 seconds. Neither line represents total clearing.'}</p>
-    <details class="fold" ${t.custom?'':'open'}><summary>Curve samples</summary><div class="table-wrap">${table(heading,data)}</div></details>
+    <p>${t.source} · Log–log interpolation in primary amperes and seconds.</p>
+    ${t.lines.map((data,k)=>`<details class="fold"><summary>${t.labels[k]} samples</summary><div class="table-wrap">${table(['Current (A)','Time (s)'],data)}</div></details>`).join('')}
+    <details class="fold"><summary>Reference melting band</summary><p>IEC TS 60871-3:2015, Tables 1–2. Both bounds describe melting current. The coordination chart uses the two separate curves above.</p><div class="table-wrap">${table(['Time (s)','Low (A)','High (A)'],t.band)}</div></details>
     <h3>At the branch fault</h3>
     <div class="table-wrap">${table(['Fault','Current (A)',...t.labels],times)}</div>
     <p>“—” means the point is outside the curve or lacks a return path. Times are never extrapolated.</p>
@@ -273,7 +272,7 @@ const networkUI = (() => {
       <code>current_a,min_melt_s,total_clear_s</code>
       <input type="file" id="curveFile" accept=".csv,text/csv" aria-label="Choose a fuse curve CSV">
       <div role="alert" id="curveError"></div>
-      <button class="textbutton" id="curveDefault" ${t.custom?'':'hidden'}>Restore reference band</button>
+      <button class="textbutton" id="curveDefault" ${t.custom?'':'hidden'}>Restore S&C data</button>
     </div></div>`);
     byId('curveDefault').onclick=()=>{model.loads[i].curve=null;byId('modal').close();update(true)};
     byId('curveFile').onchange=async e=>{
@@ -305,6 +304,7 @@ const networkUI = (() => {
   }
   function setValid(ok){
     valid=ok;
+    if(!ok)protectionUI.invalidateNetwork();
     byId('netBody').classList.toggle('stale',!ok);
     byId('exportNet').disabled=!ok;
     if(byId('exportResults'))byId('exportResults').disabled=!ok;
@@ -342,6 +342,7 @@ const networkUI = (() => {
     sourceResult();feederResult();
     byId('netWarnings').textContent=out.warnings.join(' ');
     byId('netWarnings').hidden=!out.warnings.length;
+    protectionUI.setNetwork(clone(model),catalog.settings,caseName);
     state(offline?'Solved example':'Calculated · '+out.points.length+' points','ready');
   }
   // Reject earlier responses if the user edited a field while a request was pending.
@@ -539,5 +540,12 @@ const networkUI = (() => {
       state('Unavailable','bad');
     }
   }
-  return {start,show};
+  function restore(data,computed){
+    clearTimeout(requestTimer);revision++;
+    model=clone(data);chosen='N'+model.ar_node;dirty=false;caseName='';
+    byId('caseName').value='';
+    byId('caseInfo').textContent='From settings JSON · Auto-calculation on';
+    setValid(false);sourceFields();feederFields();applyAnswer(computed);
+  }
+  return {start,show,restore};
 })();

@@ -155,7 +155,7 @@ For the isolated model, $Z_{0,\mathrm{bus}}=1/(j2\pi f C_\phi)$ with capacitance
 
 ## 5. Fuse data and study files
 
-The predefined K and T bands join three pairs of melting-current limits in logarithmic coordinates. Both boundaries concern melting. A missing time means the current is outside the tabulated domain or the earth path is undefined. See [technical sources](Sources.md) for the tables and manufacturer references.
+The original Milestone 2 preview joined three pairs of melting-current limits. Milestone 3 retains these in a reference table and uses separate S&C melting and clearing curves in the plot. Both boundaries concern melting. A missing time means the current is outside the tabulated domain or the earth path is undefined. See [technical sources](Sources.md) for the tables and manufacturer references.
 
 Use **Transformers → t–I** to import a CSV for the selected link. Use the header below and supply 2–500 rows with strictly increasing primary current. Both times must be positive and non-increasing. Total clearing must be at least the minimum melting time at every data point.
 
@@ -165,7 +165,7 @@ current_a,min_melt_s,total_clear_s
 
 [The example CSV](../examples/curve_format_only.csv) contains invented numbers for testing file import. Replace it with the exact product data for any coordination study. Changing the fuse asks for confirmation before removing an imported curve.
 
-**Save JSON** includes both tabs and any imported curves. **Load JSON** validates a proposed study before replacing the current inputs. [The sample network](../examples/network_20210794.json) uses the schema `EE4116E-M2`. It contains the electrical network only. Relay and controller settings are scheduled for Milestone 3. Unsaved edits last until the page is closed or refreshed.
+**Save JSON** includes both tabs and any imported curves. **Load JSON** validates a proposed study before replacing the current inputs. [The sample network](../examples/network_20210794.json) uses the schema `EE4116E-M2`. It contains the electrical network only. For relay and controller settings use the [Milestone 3 file and workflow](Milestone_3.md). Unsaved edits last until the page is closed or refreshed.
 
 ## 6. Independent numerical check
 

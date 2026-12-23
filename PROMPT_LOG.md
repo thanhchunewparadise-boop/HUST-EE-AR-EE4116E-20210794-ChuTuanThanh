@@ -1,7 +1,7 @@
 # AI interaction log
 
 EE4116E · Chu Tuan Thanh · 20210794  
-Milestones 1 and 2 · 16 December 2026 · ChatGPT / Codex
+Milestones 1–3 · 16 December 2026 · ChatGPT / Codex
 
 This record covers the current assignment conversation. It preserves the student’s requests in order. Any other development conversations, including earlier prototypes actually reused, must be attached separately if applicable. No shared conversation URL was supplied.
 
@@ -73,6 +73,31 @@ A WebKitGTK browser exercised the local FastAPI app, the five offline examples a
 ### Student verification record
 
 Record only checks performed personally. The worked N2 example, the current path at N0 and the grounding comparisons are useful starting points. Add a conversation link if available and continue the chronological record for later milestones.
+
+| Date | Input or change | Hand calculation / expectation | Observed result | Explanation or correction | Commit |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+## 05 · Milestone 3 · 16 December 2026
+
+> Can you continue to Milestone 3?
+
+The assistant checked the assignment and prior ZIP, then added the feeder relay and recloser editors, the trip matrix, a Python timing and coordination module, a log–log chart and a JSON handoff to the simulation tab. The live simulator remains in Milestone 4.
+
+### Technical issues identified and addressed by the assistant
+
+- Two K/T melting limits cannot supply a total-clearing time. The app now uses four S&C Positrol numeric sources, with independent current ranges. A user CSV overrides the two built-in curves at the selected transformer.
+- Several published coordinates near the low-current end were repeated or slightly out of order. The importer applies a conservative monotone envelope and checks that melting precedes clearing in the shared range.
+- The first phone layout hid the high-current guides and some setting fields off the right edge. The revised chart adapts to the viewport and the element editor stacks its controls on narrow screens.
+- At T3 the initial 3P settings fail the fast saving condition. The example preserves that outcome for analysis. Changing to a slow-only strategy removes the fast check and retains the fuse-to-AR and AR-to-relay checks. This does not establish coordination for other currents.
+
+### Checks actually performed by the assistant
+
+The 23 new automated tests and 30 earlier tests passed. Separate calculations checked the inverse-time equations, interpolation and four T3 margins. WebKitGTK testing covered edits, invalid inputs, single and multiple trips, matrix changes, HCL, interlocks, the five curve series, export and import, and the isolation of applied settings. The JSON and SVG in the examples folder were captured from the browser's export actions. The development environment ran Linux. The Windows batch launcher remains unverified on Windows.
+
+### Student verification record
+
+The assistant has made no claim that the student performed these checks. Use the [worked T3 example](docs/Milestone_3.md) to record actual independent work, including any different conclusions, corrections and associated commits.
 
 | Date | Input or change | Hand calculation / expectation | Observed result | Explanation or correction | Commit |
 | --- | --- | --- | --- | --- | --- |
